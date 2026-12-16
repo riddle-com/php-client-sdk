@@ -15,7 +15,7 @@ require_once(__DIR__ . '/HTTPConnector.php');
 
 class Client
 {
-    public const CREATOR_BASE_URL = 'https://www.riddle.com/creator';
+    public const CREATOR_BASE_URL = 'https://www.riddle.com/creator/v2';
     public const API_BASE_URL = 'https://www.riddle.com/api/v3';
 
     private string $accessToken;

@@ -37,16 +37,16 @@ class Stats extends ApiService
     }
 
     /**
-     * Fetches stats for a given Team ID (works with 1.0 & 2.0 Riddles)
+     * Fetches stats for a given User ID (works with 1.0 & 2.0 Riddles)
      * If $dateFrom and $dateTo are NULL alltime stats will be returned; please not that date from & date to must be set if $overview is set to true.
      * 
-     * @param int $teamId the ID of the team
+     * @param int $userId the ID of the user; must be the user the access token belongs to
      * @param bool $overview if true the stats will be split up into several parts; useful for e.g. dashboard graphs
-     * @return array stats for the specified Riddle
+     * @return array stats for the specified user
      */
-    public function fetchUserStats(int $teamId, ?string $dateFrom = null, ?string $dateTo = null, bool $overview = false): array
+    public function fetchUserStats(int $userId, ?string $dateFrom = null, ?string $dateTo = null, bool $overview = false): array
     {
-        return $this->fetch('team', $teamId, $dateFrom, $dateTo, $overview);
+        return $this->fetch('user', $userId, $dateFrom, $dateTo, $overview);
     }
 
     /**

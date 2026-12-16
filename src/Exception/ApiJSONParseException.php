@@ -2,6 +2,8 @@
 
 namespace Riddle\Api\Exception;
 
+require_once(__DIR__ . '/ApiException.php');
+
 class ApiJSONParseException extends ApiException
 {
     private $responseContent;

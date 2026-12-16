@@ -9,6 +9,7 @@ use Riddle\Api\Exception\ApiRequestException;
 
 require_once(__DIR__ . '/Response.php');
 require_once(__DIR__ . '/Exception/ApiConnectionException.php');
+require_once(__DIR__ . '/Exception/ApiJSONParseException.php');
 require_once(__DIR__ . '/Exception/ApiRequestException.php');
 
 /**
@@ -17,6 +18,9 @@ require_once(__DIR__ . '/Exception/ApiRequestException.php');
  */
 class HTTPConnector
 {
+    private const CONNECT_TIMEOUT_SECONDS = 10;
+    private const REQUEST_TIMEOUT_SECONDS = 60;
+
     private Client $client;
     private string $baseUrl;
     private string $baseApiUrl;
@@ -61,6 +65,8 @@ class HTTPConnector
         $curl_opt = [
             CURLOPT_RETURNTRANSFER => true,
             CURLOPT_URL => $url,
+            CURLOPT_CONNECTTIMEOUT => self::CONNECT_TIMEOUT_SECONDS,
+            CURLOPT_TIMEOUT => self::REQUEST_TIMEOUT_SECONDS,
             CURLOPT_USERAGENT => 'riddle/api-client',
             CURLOPT_HTTPHEADER => [
                 'Content-Type: application/json',
@@ -88,7 +94,6 @@ class HTTPConnector
         }
 
         $httpCode = \curl_getinfo($ch, CURLINFO_HTTP_CODE);
-        \curl_close($ch);
         $jsonResponse = \json_decode($content, true);
 
         if (\in_array($httpCode, $acceptedCodes, true)) {

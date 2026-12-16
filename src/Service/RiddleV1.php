@@ -8,20 +8,20 @@ class RiddleV1 extends ApiService
 {
     public function getRiddle(int $riddleId): array
     {
-        return $this->client->getHTTPConnector()->getArrayContent('api/riddle-v1/' . $riddleId);
+        return $this->client->getHTTPConnector()->getArrayContent('riddle-v1/' . $riddleId);
     }
 
     public function getEmbedCode(int $riddleId): string
     {
-        return $this->client->getHTTPConnector()->getStringContent('api/riddle-v1/embed-code/' . $riddleId);
+        return $this->client->getHTTPConnector()->getStringContent('riddle-v1/embed-code', ['riddleId' => $riddleId]);
     }
 
     public function list(?int $teamId = null, ?string $riddleType = null, ?array $tagIds = null, ?string $status = null, ?string $search = null, ?string $sortBy = null, ?string $sortOrder = null, ?int $page = null): array
     {
-        return $this->client->getHTTPConnector()->getArrayContent('api/riddle-v1/list', [
+        return $this->client->getHTTPConnector()->getArrayContent('riddle-v1/list', [
             'teamId' => $teamId,
             'type' => $riddleType,
-            'tags' => $tagIds,
+            'tagIds' => null === $tagIds ? null : \json_encode($tagIds), // the old API expects the IDs as a JSON string
             'status' => $status,
             'search' => $search,
             'sortBy' => $sortBy,
@@ -32,6 +32,6 @@ class RiddleV1 extends ApiService
 
     public function getLeadFields(int $riddleId): array
     {
-        return $this->client->getHTTPConnector()->getArrayContent('api/riddle-v1/lead-fields', ['riddleId' => $riddleId]);
+        return $this->client->getHTTPConnector()->getArrayContent('riddle-v1/lead-fields', ['riddleId' => $riddleId]);
     }
 }

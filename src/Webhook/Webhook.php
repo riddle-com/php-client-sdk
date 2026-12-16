@@ -45,7 +45,7 @@ class Webhook
 
         $generatedSignature = \hash_hmac('sha256', $payload, $this->signatureKey);
 
-        if ($receivedSignature !== $generatedSignature) {
+        if (!\hash_equals($generatedSignature, $receivedSignature)) {
             throw new WebhookInvalidSignatureException('Invalid signature received');
         }
     }

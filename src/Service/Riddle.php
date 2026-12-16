@@ -69,17 +69,17 @@ class Riddle extends ApiService
 
     public function publish(string $riddleUUID): array
     {
-        return $this->client->getHTTPConnector()->getArrayContent('riddle/publish'.$riddleUUID, [], [], 'POST');
+        return $this->client->getHTTPConnector()->getArrayContent('riddle/publish/'.$riddleUUID, [], [], 'POST');
     }
 
     public function unpublish(string $riddleUUID): array
     {
-        return $this->client->getHTTPConnector()->getArrayContent('riddle/unpublish'.$riddleUUID, [], [], 'POST');
+        return $this->client->getHTTPConnector()->getArrayContent('riddle/unpublish/'.$riddleUUID, [], [], 'POST');
     }
 
     public function rename(string $riddleUUID, string $newTitle)
     {
-        return $this->client->getHTTPConnector()->getArrayContent('riddle/rename'.$riddleUUID, [], [
+        return $this->client->getHTTPConnector()->getArrayContent('riddle/rename/'.$riddleUUID, [], [
             'title' => $newTitle,
         ], 'POST');
     }

@@ -56,6 +56,17 @@ class QuizBuilderTest extends TestCase
         $pollBuilder->addSingleChoiceQuestion('What is your favorite color?', ['Red', 'Blue', 'Green']);
     }
 
+    public function testAddQuestions_numericAnswers()
+    {
+        $items = ['1945' => true, '1950' => false];
+        $quizBuilder = $this
+            ->getQuizBuilder()
+            ->addSingleChoiceQuestion('When did WW2 end?', $items)
+            ->addMultipleChoiceQuestion('When did WW2 end?', $items);
+
+        $this->assertSame([$items, $items], \array_column($quizBuilder->getRawBuild()['blocks'], 'items'));
+    }
+
     private function getQuizBuilder(): QuizBuilder
     {
         return new QuizBuilder(new Client('test token'));

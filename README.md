@@ -8,7 +8,7 @@ Available endpoints can be found [here](https://www.riddle.com/creator/v3/docs).
 
 ## Installation
 
-To use this library you need to have PHP 7.4 or higher (8.0 / 8.1) installed.
+To use this library you need to have PHP 8.1 or higher installed.
 
 ### With composer
 
@@ -91,13 +91,12 @@ require 'riddle-client/src/Webhook/Webhook.php';
 try {
     $webhook = new Riddle\Api\Webhook\Webhook('WveoGBv11xet392jUwPWbmEbicUn13zR');
     $payload = $webhook->parse();
-    \file_put_contents(__DIR__.'/test-webhook.json', \json_encode($payload->getPayload())); // log the webhook payload
 
     // now work with the payload
-    $resultId = $webhookResponse->getResultData()['blockId'];
+    $resultId = $payload->getResultData()['blockId'];
     // ...
 } catch (\Throwable $ex) {
-    \file_put_contents(__DIR__.'/exception.txt', $ex->getMessage()); // write to a log file in case of an exception
+    \error_log($ex->getMessage()); // write to the PHP error log in case of an exception
 }
 ```
 
@@ -203,12 +202,12 @@ $resultPage = (new Riddle\Api\Builder\Objects\ResultPage())
 ;
 
 // Adding it to a quiz
-$quizBuilder = new (new Riddle\Api\Builder\QuizBuilder($client))
+$quizBuilder = (new Riddle\Api\Builder\QuizBuilder($client))
     // - >... // add other questions, form fields, etc
     ->addResultPage($resultPage, minPercentage: 0, maxPercentage: 100);
 
 // Adding it to a poll (only one result page possible)
-$pollBuilder = new (new Riddle\Api\Builder\PollBuilder($client))
+$pollBuilder = (new Riddle\Api\Builder\PollBuilder($client))
     // - >... // add other questions, form fields, etc
     ->setResultPage($resultPage);
 ```
@@ -236,7 +235,7 @@ $formBuilder = (new Riddle\Api\Builder\Objects\FormFieldBuilder())
     ->addLongTextField('My long text field');
 
 // Adding it to any builder (poll, quiz, etc)
-$quizBuilder = new (new Riddle\Api\Builder\QuizBuilder($client))
+$quizBuilder = (new Riddle\Api\Builder\QuizBuilder($client))
     // - >... // add other questions, form fields, etc
     ->addFormBuilder($formBuilder);
 ```
@@ -249,7 +248,7 @@ We are aware that the current builder classes in this SDK do not cover all possi
 Therefore, you can also manipulate the build directly:
 
 ```php
-$quizBuilder = new (new Riddle\Api\Builder\QuizBuilder($client));
+$quizBuilder = new Riddle\Api\Builder\QuizBuilder($client);
 
 $rawBuild = $quizBuilder->getRawBuild();
 $rawBuild['publish']['isShowcaseEnabled'] = false; // advanced option to disable Riddle showcase (only available embedded on customer page)

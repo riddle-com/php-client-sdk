@@ -21,8 +21,10 @@ class QuizBuilder extends RiddleBuilderFrame
 
     protected function validateQuestionItems(array $items): bool
     {
-        foreach ($items as $itemQuestion => $itemIsCorrect) {
-            if (!is_string($itemQuestion) || !is_bool($itemIsCorrect)) {
+        // do not check the type of the keys: PHP casts numeric answers such as '1945' to integers.
+        // apart from booleans the API also accepts full item configs, e.g. ['title' => 'A', 'isCorrect' => true].
+        foreach ($items as $item) {
+            if (!\is_bool($item) && !\is_array($item)) {
                 throw new BuilderInvalidItemsException('Quiz question items must be an array of strings (question) and booleans (isCorrect), for example: {"A": true, "B": false}.');
             }
         }
@@ -32,6 +34,8 @@ class QuizBuilder extends RiddleBuilderFrame
 
     public function addSingleChoiceQuestion(string $title, array $items, ?string $explanationTitle = null, ?int $score = null, ?string $mediaImageUrl = null, ?string $explanationDescription = null, ?string $wrongExplanationTitle = null, ?string $wrongExplanationDescription = null): static
     {
+        $this->validateQuestionItems($items);
+
         $questionConfig = [
             'items' => $items,
         ];

@@ -8,6 +8,7 @@ class Ping extends ApiService
 {
     public function ping(): bool
     {
-        return $this->client->getHTTPConnector()->getArrayContent('ping') === 'pong';
+        // the API responds with the plain text 'pong' and not with a JSON
+        return $this->client->getHTTPConnector()->getStringContent('ping') === 'pong';
     }
 }
