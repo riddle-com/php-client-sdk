@@ -12,6 +12,7 @@ class ApiException extends Exception
     public function __construct(string $endpoint, int $httpCode, string $message)
     {
         $this->endpoint = $endpoint;
+        $this->httpCode = $httpCode;
         $this->code = $httpCode;
         $this->message = $message;
     }
