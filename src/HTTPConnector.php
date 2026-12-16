@@ -3,10 +3,12 @@
 namespace Riddle\Api;
 
 use Riddle\Api\Client;
+use Riddle\Api\Exception\ApiConnectionException;
 use Riddle\Api\Exception\ApiJSONParseException;
 use Riddle\Api\Exception\ApiRequestException;
 
 require_once(__DIR__ . '/Response.php');
+require_once(__DIR__ . '/Exception/ApiConnectionException.php');
 require_once(__DIR__ . '/Exception/ApiRequestException.php');
 
 /**
@@ -39,15 +41,7 @@ class HTTPConnector
 
     public function getArrayContent(string $endpoint, array $queryParameters = [], array $jsonParameters = [], string $method = 'GET', array $acceptedCodes = [200], bool $isApi = true): array
     {
-        $result = $this->request($endpoint, $queryParameters, $jsonParameters, $method, true, $acceptedCodes, $isApi);
-
-        if (is_array($result)) {
-          // Array can only return if there was an error.
-          throw new ApiRequestException($endpoint, $result[1], $result[0]);
-        }
-
-        return $result->getContent();
-
+        return $this->request($endpoint, $queryParameters, $jsonParameters, $method, true, $acceptedCodes, $isApi)->getContent();
     }
 
     public function getStringContent(string $endpoint, array $queryParameters = [], array $jsonParameters = [], string $method = 'GET', array $acceptedCodes = [200]): string
@@ -57,6 +51,8 @@ class HTTPConnector
 
     /**
      * @return string|Response returns only a string if $expectJson is set to false; a whole Response object instead if it is a JSON Request
+     *
+     * @throws ApiConnectionException if no HTTP response was received
      */
     public function request(string $endpoint, array $queryParameters = [], array $jsonParameters = [], string $method = 'GET', bool $expectJson = true, array $acceptedCodes = [200], bool $isApi = true)
     {
@@ -88,7 +84,7 @@ class HTTPConnector
         $content = \curl_exec($ch);
 
         if (false === $content) {
-            return [\curl_error($ch), \curl_errno($ch)];
+            throw new ApiConnectionException($endpoint, \curl_errno($ch), \curl_error($ch));
         }
 
         $httpCode = \curl_getinfo($ch, CURLINFO_HTTP_CODE);
